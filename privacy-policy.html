@@ -296,11 +296,11 @@
         </div>
         <div>
           <div class="meta-label">Last Updated</div>
-          <div class="meta-value">December 21, 2026</div>
+          <div class="meta-value">December 22, 2026</div>
         </div>
         <div>
           <div class="meta-label">Application</div>
-          <div class="meta-value">BD Labour Law (Version 1.0)</div>
+          <div class="meta-value">BD Labour Law (Version 2.0)</div>
         </div>
         <div>
           <div class="meta-label">Android Package ID</div>
@@ -321,7 +321,11 @@
         <tbody>
           <tr>
             <td>Core Reading Mode</td>
-            <td>Works offline without creating an account.</td>
+            <td>Works offline using bundled content and locally cached CMS updates without an account.</td>
+          </tr>
+          <tr>
+            <td>Legal Content Updates</td>
+            <td>Read-only SHA-256 verified HTTPS downloads from CMS (no user data uploaded to CMS).</td>
           </tr>
           <tr>
             <td>Optional Sign-In</td>
@@ -349,7 +353,7 @@
         <p>
           This Privacy Policy explains how <strong>DataScene Global</strong>
           handles information when you use the <strong>BD Labour Law</strong> mobile application
-          (package ID: <code>com.aistudio.bdlabourlaw.qrvklt</code>, version 1.0) (the &ldquo;App&rdquo;).
+          (package ID: <code>com.aistudio.bdlabourlaw.qrvklt</code>, version 2.0) (the &ldquo;App&rdquo;).
         </p>
         <p>
           BD Labour Law is a legal reference and HR compliance information platform covering Bangladesh Labour Law,
@@ -374,6 +378,7 @@
           <li><strong>User-Provided Profile Details (optional):</strong> When editing or registering a profile, you may choose to enter your full name, company/organization name, designation, department, mobile number, and email address.</li>
           <li><strong>Profile Photos (optional):</strong> If you pick an image from your gallery/files or capture one using the camera, the cropped image is saved privately inside the App&rsquo;s internal storage on your device.</li>
           <li><strong>App Preferences (local):</strong> Theme mode (System/Light/Dark), selected theme accent color, &ldquo;Remember Me&rdquo; toggle, remembered email address (only when you enable &ldquo;Remember Me&rdquo;), and local profile photo reference.</li>
+          <li><strong>Bookmarks, Section Notes &amp; Compliance Checklist States (local-only):</strong> Sections you bookmark, personal notes you write on legal sections, and your HR compliance checklist toggles are saved strictly in the App&rsquo;s private local Room database on your device and are never uploaded to the Centralized CMS.</li>
         </ul>
       </div>
 
@@ -421,41 +426,44 @@
           <li>To authenticate your identity securely via Google Sign-In when you choose to access account features.</li>
           <li>To synchronize your private profile document across sessions when Cloud Firestore is configured.</li>
           <li>To save your display preferences (theme mode, theme color, optional remembered email) and local profile photo on your device.</li>
-          <li>To provide offline access to Bangladesh Labour Law content, calculators, quiz state, SutonnyMJ conversion, and the on-device legal assistant.</li>
+          <li>To download and verify read-only statutory updates from the Centralized CMS over HTTPS for offline availability, and to preserve your local bookmarks, section notes, and compliance checklist states in the App&rsquo;s private Room database.</li>
         </ul>
       </div>
 
       <div class="section-block">
         <h2>6. Data Storage and Security</h2>
         <p>
-          When cloud features are enabled, communications with Google Sign-In, Firebase Authentication, and
-          Cloud Firestore use industry-standard encrypted network transport (HTTPS/TLS) managed by Google&rsquo;s infrastructure.
+          When cloud or CMS network features run, communications with the Centralized CMS, Google Sign-In, Firebase Authentication, and
+          Cloud Firestore use encrypted HTTPS/TLS transport.
         </p>
         <p>
-          In Cloud Firestore, access to user profile records is restricted by server-side security rules so that
+          <strong>Centralized CMS Integrity &amp; Isolation:</strong> CMS synchronization is strictly a one-way, read-only download of published statutory JSON bundles from <code>https://bd-labour-law-cms.web.app</code> verified against SHA-256 checksums before activation. The App never uploads personal information, bookmarks, notes, or compliance records to the CMS.
+        </p>
+        <p>
+          In Cloud Firestore, access to optional user profile records is restricted by server-side security rules so that
           only the authenticated owner (matching <code>request.auth.uid</code>) can read, create, update, or delete
           their own document at <code>/users/{userId}</code>. Collection listing and access to all other paths are
           denied by default.
         </p>
         <p>
-          On your device, preferences are stored in Android&rsquo;s app-private Jetpack DataStore, and cropped
-          profile photos are stored in app-private internal storage accessible only to the App. Temporary camera
-          captures in the app cache are cleaned up after one hour when subsequent captures are initiated.
+          On your device, preferences are stored in app-private Jetpack DataStore; downloaded CMS legal bundles, bookmarks, section notes, and compliance checklist states are stored in the App&rsquo;s private Room SQLite database (<code>bd_labour_law_cms.db</code>); immutable CMS HTTP responses are cached in app-private cache (<code>cms_http_cache/</code>); and cropped profile photos are stored in app-private internal storage. Temporary camera captures in the app cache are cleaned up after one hour when subsequent captures are initiated.
         </p>
         <p>
           No method of electronic storage or transmission over the internet is completely secure. While we apply
-          access controls and minimize data collection, we cannot guarantee absolute security.
+          access controls, SHA-256 bundle verification, and minimize data collection, we cannot guarantee absolute security.
         </p>
       </div>
 
       <div class="section-block">
         <h2>7. Local Storage, In-Memory State, and Cloud Synchronization</h2>
         <ul>
-          <li><strong>On-Device Persistent Storage (Jetpack DataStore &amp; App Files):</strong> Stores theme mode, accent color, Remember Me flag, remembered email (when opted in), and the local file reference for your profile avatar. Cropped profile images are saved as JPEG files inside app-private storage (<code>files/profile_photos/</code>) and are not uploaded as image files to cloud storage.</li>
-          <li><strong>In-Memory Session Data (Not Persisted):</strong> Legal search queries, legal AI assistant chat history, bookmarks, section notes, compliance audit checklist toggles, HR calculator inputs, Academy quiz selections, and SutonnyMJ converter inputs remain only in app memory during your active session and are cleared when the App closes.</li>
-          <li><strong>Cloud Synchronization (Optional):</strong> When Firebase is configured in the published build and you sign in with Google, your <code>UserProfile</code> fields (<code>fullName</code>, <code>companyName</code>, <code>designation</code>, <code>department</code>, <code>mobileNo</code>, <code>email</code>, remote HTTPS <code>photoUrl</code> if available, <code>createdAt</code>, <code>updatedAt</code>) are stored in your private Cloud Firestore document. Device-local profile photo file paths (<code>file://</code> or <code>content://</code> URIs) are never written to Cloud Firestore and remain exclusively on the device where they were selected.</li>
-          <li><strong>Android Auto Backup &amp; Device Transfer:</strong> Explicit rules (<code>backup_rules.xml</code> and <code>data_extraction_rules.xml</code>) exclude the App&rsquo;s DataStore preferences (including any remembered email), local profile photos (<code>files/profile_photos/</code>), databases, and shared preferences from both cloud backup and device-to-device transfer.</li>
-          <li><strong>Offline Operation:</strong> Core legal reading, statutory calculators, quiz practice, SutonnyMJ conversion, and the on-device legal assistant operate entirely offline. Cloud authentication and profile synchronization apply only in releases where Firebase cloud services are enabled.</li>
+          <li><strong>On-Device Persistent Database (Room SQLite &mdash; <code>bd_labour_law_cms.db</code>):</strong> Persists verified legal content downloaded from the Centralized CMS (manifest, book bundles, chapters, sections, hierarchy nodes, and amendments) as well as your local bookmarks, section notes, and HR compliance checklist toggles so they remain available offline across app restarts. None of your bookmarks, notes, or compliance toggles are uploaded to the CMS.</li>
+          <li><strong>On-Device Persistent Preferences &amp; App Files (Jetpack DataStore &amp; Internal Storage):</strong> Stores theme mode, accent color, Remember Me flag, remembered email (when opted in), and the local file reference for your profile avatar. Cropped profile images are saved as JPEG files inside app-private storage (<code>files/profile_photos/</code>) and are not uploaded as image files to cloud storage.</li>
+          <li><strong>In-Memory Session Data (Not Persisted):</strong> Legal search queries, local AI assistant chat history, HR calculator inputs, Academy quiz selections, and SutonnyMJ converter inputs remain only in app memory during your active session and are cleared when the App closes.</li>
+          <li><strong>Read-Only CMS Legal Content Synchronization (HTTPS):</strong> On startup (and when you manually trigger sync), the App checks <code>https://bd-labour-law-cms.web.app/latest.json</code> over HTTPS and downloads updated published legal bundles if a newer revision is available. Only standard HTTPS request metadata is processed by the CDN; no user-generated content or account identifiers are sent to the CMS. If network access fails or integrity verification fails, the App preserves and serves the last verified Room database revision (or bundled offline content).</li>
+          <li><strong>Optional Cloud Profile Synchronization (Firebase):</strong> Distinct from CMS legal downloads, when Firebase is configured in the published build and you choose to sign in with Google, your <code>UserProfile</code> fields (<code>fullName</code>, <code>companyName</code>, <code>designation</code>, <code>department</code>, <code>mobileNo</code>, <code>email</code>, remote HTTPS <code>photoUrl</code> if available, <code>createdAt</code>, <code>updatedAt</code>) are stored in your private Cloud Firestore document. Device-local profile photo file paths (<code>file://</code> or <code>content://</code> URIs), bookmarks, and section notes are never written to Cloud Firestore.</li>
+          <li><strong>Android Auto Backup &amp; Device Transfer:</strong> Although the manifest permits Android backup infrastructure, explicit rules (<code>backup_rules.xml</code> and <code>data_extraction_rules.xml</code>) exclude the App&rsquo;s DataStore preferences (including any remembered email), local profile photos (<code>files/profile_photos/</code>), Room databases, and shared preferences from both cloud backup and device-to-device transfer.</li>
+          <li><strong>Offline Operation:</strong> Core bundled statutory content, previously synchronized CMS revisions cached in Room, bookmarks, section notes, compliance checklist states, statutory calculators, quiz practice, SutonnyMJ conversion, and the on-device legal assistant all operate offline.</li>
         </ul>
       </div>
 
@@ -463,9 +471,10 @@
         <h2>8. Third-Party Services and Data Sharing</h2>
         <p>
           We do not sell, rent, or trade your personal information to third parties. Data is processed by
-          third-party services only as needed to provide optional features or when you choose to leave the App:
+          third-party services only as needed to provide legal content updates, optional account features, or when you choose to leave the App:
         </p>
         <ul>
+          <li><strong>Centralized Legal CMS Hosting (Firebase Hosting &mdash; <code>bd-labour-law-cms.web.app</code>):</strong> Serves static, read-only published legal reference JSON assets over HTTPS CDN. Receives standard HTTP connection requests without user accounts, personal data, notes, or bookmarks.</li>
           <li><strong>Google Sign-In / Android Credential Manager:</strong> Facilitates optional sign-in using your Google account. Governed by <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google&rsquo;s Privacy Policy</a>.</li>
           <li><strong>Google Firebase (Firebase Authentication &amp; Cloud Firestore):</strong> Used for optional authentication and private profile storage when Firebase is configured. Governed by <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Firebase Privacy and Security</a>.</li>
           <li><strong>Coil Image Loading:</strong> Used locally to render your profile avatar and, when signed in with a remote Google photo URL, to fetch that image over HTTPS.</li>
@@ -507,7 +516,7 @@
           <tbody>
             <tr>
               <td>INTERNET (install-time)</td>
-              <td>Used only for optional Google Sign-In, Firebase Authentication, Cloud Firestore profile sync (when configured), and loading remote Google profile photos.</td>
+              <td>Used to download read-only, SHA-256 verified legal content updates from the Centralized CMS (<code>https://bd-labour-law-cms.web.app</code>) over HTTPS, as well as for optional Google Sign-In, Firebase Authentication, Cloud Firestore profile sync (when configured), and loading remote Google profile photos.</td>
             </tr>
             <tr>
               <td>CAMERA (runtime, optional)</td>
@@ -528,8 +537,8 @@
       <div class="section-block">
         <h2>11. Data Retention and Deletion</h2>
         <ul>
-          <li><strong>Local Preferences &amp; Photos:</strong> Retained on your device until you change or remove them (for example, tapping Remove Photo in Profile Photo Manager or disabling Remember Me), clear the App&rsquo;s storage in Android Settings, or uninstall the App.</li>
-          <li><strong>In-Memory Data:</strong> Calculator entries, local AI chat messages, search queries, notes, bookmarks, checklist toggles, and quiz selections are discarded automatically when the App process ends.</li>
+          <li><strong>Local Database, Preferences &amp; Photos:</strong> Verified CMS legal content cache, bookmarks, section notes, compliance checklist states, display preferences, and local profile photos are retained on your device until you modify or remove them in the App (for example, unbookmarking, clearing a note, tapping Remove Photo, or disabling Remember Me), clear the App&rsquo;s storage in Android Settings, or uninstall the App.</li>
+          <li><strong>In-Memory Data:</strong> Calculator entries, local AI chat messages, search queries, SutonnyMJ inputs, and quiz selections are discarded automatically when the App process ends.</li>
           <li><strong>Cloud Profile Data (when Firebase is enabled):</strong> Retained in your private Cloud Firestore document (<code>/users/{userId}</code>) while your account remains active, or until deleted upon request or through an account deletion process.</li>
         </ul>
       </div>
@@ -538,10 +547,10 @@
         <h2>12. User Privacy Rights</h2>
         <p>Depending on your jurisdiction, you may have the right to:</p>
         <ul>
-          <li><strong>Access and Review:</strong> View your saved profile information inside Settings &rarr; Profile settings when signed in.</li>
-          <li><strong>Correction:</strong> Edit or update your profile fields (name, company, designation, department, mobile number, email) at any time.</li>
+          <li><strong>Access and Review:</strong> View your saved profile information inside Settings &rarr; Profile settings when signed in, and review your locally saved bookmarks, section notes, and compliance statuses inside the App.</li>
+          <li><strong>Correction:</strong> Edit or update your profile fields (name, company, designation, department, mobile number, email) or section notes at any time.</li>
           <li><strong>Permission Control:</strong> Grant or revoke CAMERA permission at any time in your device&rsquo;s Android Settings without affecting core legal reading features.</li>
-          <li><strong>Local Data Removal:</strong> Remove your profile photo inside the App, disable Remember Me to clear your saved email, or clear App storage / uninstall the App.</li>
+          <li><strong>Local Data Removal:</strong> Remove your profile photo inside the App, disable Remember Me to clear your saved email, unbookmark or clear notes, or clear App storage / uninstall the App to remove the local Room database and cache.</li>
           <li><strong>Cloud Deletion &amp; Inquiries:</strong> Request deletion of your cloud profile data and Firebase Authentication record using the procedures in Section 13 or by contacting us directly.</li>
         </ul>
       </div>
@@ -578,8 +587,7 @@
       <div class="section-block">
         <h2>15. International Data Transfers</h2>
         <p>
-          Core legal reference materials, calculators, and the current on-device legal assistant run locally
-          on your device without international data transfers.
+          Statutory content reading (after synchronization), calculators, bookmarks, notes, and the current on-device legal assistant operate locally on your device. Read-only HTTPS requests to the Centralized CMS CDN (Firebase Hosting) fetch public legal content without transferring user profile data, bookmarks, or notes.
         </p>
         <p>
           If optional Google Sign-In, Firebase Authentication, or Cloud Firestore services are enabled in
@@ -636,7 +644,7 @@
         BD Labour Law &mdash; Privacy &amp; Data Protection<br />
         &copy; DataScene Global &bull;
         Package: <code>com.aistudio.bdlabourlaw.qrvklt</code> &bull;
-        Last Updated: December 21, 2026
+        Last Updated: December 22, 2026
       </p>
     </footer>
   </main>
