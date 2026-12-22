@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — BD Labour Law</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-soft: #f1f5f9;
+      --text-heading: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --accent: #1e3a5f;
+      --border: #e2e8f0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      color: var(--text-heading);
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 32px auto 64px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 36px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--bg-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      color: var(--text-heading);
+      font-size: 32px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      color: var(--text-heading);
+      font-size: 20px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 24px 0;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .meta-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-heading);
+      word-break: break-word;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 14.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--text-heading);
+      font-weight: 600;
+      background-color: var(--bg-soft);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .note {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--text-heading);
+      margin-top: 14px;
+    }
+
+    .section-block {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-block:first-child {
+      padding-top: 0;
+    }
+
+    .section-block:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .placeholder {
+      background-color: #fef3c7;
+      color: #78350f;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 16px 0 0;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        margin: 20px auto 40px;
+        padding: 0 12px;
+      }
+
+      .card {
+        padding: 22px 20px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tr {
+        border-bottom: 1px solid var(--border);
+        padding: 10px 0;
+      }
+
+      td {
+        border-bottom: 0;
+        padding: 4px 0;
+      }
+
+      td:first-child {
+        font-weight: 600;
+        color: var(--text-heading);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">BD Labour Law</div>
+      <div class="brand-sub">Privacy Policy &amp; Data Protection</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="badge">Privacy &amp; Data Protection</div>
+      <h1>Privacy Policy</h1>
+      <p>
+        This Privacy Policy describes how <span class="placeholder">[DEVELOPER / ORGANIZATION NAME]</span>
+        (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) collects, uses, stores, and protects
+        information in connection with the <strong>BD Labour Law</strong> Android application.
+      </p>
+
+      <div class="meta-grid">
+        <div>
+          <div class="meta-label">Effective Date</div>
+          <div class="meta-value"><span class="placeholder">[EFFECTIVE DATE]</span></div>
+        </div>
+        <div>
+          <div class="meta-label">Last Updated</div>
+          <div class="meta-value">December 21, 2026</div>
+        </div>
+        <div>
+          <div class="meta-label">Application</div>
+          <div class="meta-value">BD Labour Law (Version 1.0)</div>
+        </div>
+        <div>
+          <div class="meta-label">Android Package ID</div>
+          <div class="meta-value">com.aistudio.bdlabourlaw.qrvklt</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>At-a-Glance Summary</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Topic</th>
+            <th>Summary</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Core Reading Mode</td>
+            <td>Works offline without creating an account.</td>
+          </tr>
+          <tr>
+            <td>Optional Sign-In</td>
+            <td>Google Sign-In via Android Credential Manager (Firebase Authentication).</td>
+          </tr>
+          <tr>
+            <td>Advertising &amp; Analytics</td>
+            <td>No third-party ad networks or analytics SDKs are active.</td>
+          </tr>
+          <tr>
+            <td>Permissions Declared</td>
+            <td><code>INTERNET</code> (install-time) and optional <code>CAMERA</code> (profile photo only).</td>
+          </tr>
+          <tr>
+            <td>Data Selling</td>
+            <td>We do not sell, rent, or trade personal information.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <article class="card">
+      <div class="section-block">
+        <h2>1. Introduction and Scope</h2>
+        <p>
+          This Privacy Policy explains how <span class="placeholder">[DEVELOPER / ORGANIZATION NAME]</span>
+          handles information when you use the <strong>BD Labour Law</strong> mobile application
+          (package ID: <code>com.aistudio.bdlabourlaw.qrvklt</code>, version 1.0) (the &ldquo;App&rdquo;).
+        </p>
+        <p>
+          BD Labour Law is a legal reference and HR compliance information platform covering Bangladesh Labour Law,
+          Bangladesh Labour Rules, EPZ Labour legislation, Income Tax reference materials, statutory amendment
+          comparisons, an on-device SutonnyMJ-to-Unicode converter, role-based portals, and an offline legal assistant.
+        </p>
+        <p>
+          You can browse the App&rsquo;s statutory content, use the calculators, and run the legal assistant without
+          signing in or providing personal information. Account sign-in and profile features are optional.
+          By using the App, you acknowledge the practices described in this Privacy Policy.
+        </p>
+      </div>
+
+      <div class="section-block">
+        <h2>2. Information We Collect</h2>
+        <p>
+          We minimize data collection to what is necessary for optional account and personalization features.
+          Depending on how you use the App, the following categories of information may be processed:
+        </p>
+        <ul>
+          <li><strong>Account Identifiers (optional):</strong> If you sign in with Google, Firebase Authentication processes your Google account identifier (UID), display name, email address, phone number (if supplied by Google), and profile photo URL.</li>
+          <li><strong>User-Provided Profile Details (optional):</strong> When editing or registering a profile, you may choose to enter your full name, company/organization name, designation, department, mobile number, and email address.</li>
+          <li><strong>Profile Photos (optional):</strong> If you pick an image from your gallery/files or capture one using the camera, the cropped image is saved privately inside the App&rsquo;s internal storage on your device.</li>
+          <li><strong>App Preferences (local):</strong> Theme mode (System/Light/Dark), selected theme accent color, &ldquo;Remember Me&rdquo; toggle, remembered email address (only when you enable &ldquo;Remember Me&rdquo;), and local profile photo reference.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h2>3. Personal, Workplace, and Financial Information</h2>
+        <p>
+          Personal and workplace profile fields (name, organization, designation, department, mobile number, and email)
+          are collected only if you voluntarily submit them while signed in.
+        </p>
+        <p>
+          <strong>Financial and Payment Information:</strong> The App does not process payments, subscriptions,
+          in-app purchases, bank account details, or credit/debit card information.
+        </p>
+        <p>
+          <strong>Statutory Calculators:</strong> The HR Portal includes calculators for overtime wages, maternity
+          benefits, and separation/gratuity estimates. Any salary, wage, hour, or service-duration numbers you enter
+          are processed solely in volatile device memory for instant calculation and are not persisted to disk,
+          linked to your identity, or transmitted to any server.
+        </p>
+        <p>
+          <strong>Sign-In / Registration Password Fields:</strong> If you type text into password fields on the
+          authentication screen, those passwords are not saved locally or transmitted by the current App version.
+          Cloud authentication uses Google Sign-In exclusively.
+        </p>
+      </div>
+
+      <div class="section-block">
+        <h2>4. Information Collected Automatically</h2>
+        <p>
+          The App does not include third-party behavioral tracking, device fingerprinting, or analytics SDKs.
+          Limited technical information may be handled automatically by the operating system or configured
+          Google/Firebase services:
+        </p>
+        <ul>
+          <li><strong>Authentication &amp; Service Metadata:</strong> When Firebase cloud services are configured and you sign in, Google Play Services and Firebase Authentication may process standard technical metadata (such as authentication tokens, IP address, and timestamps) required to verify your session and enforce access rules.</li>
+          <li><strong>Server Timestamps:</strong> When a profile document is created or updated in Cloud Firestore, <code>createdAt</code> and <code>updatedAt</code> server timestamps are recorded.</li>
+          <li><strong>Local Error Logs:</strong> In debug builds only, if a Firestore operation fails, technical diagnostics (operation type, document path, error code, Firebase UID if signed in, provider ID, and error message) are written locally to Android&rsquo;s system log (Logcat). In release builds, only the operation type and error code are logged locally. The App does not transmit these logs to a remote crash-reporting service.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h2>5. Data Collection and Processing Purposes</h2>
+        <ul>
+          <li>To display and manage your optional user profile and workplace details.</li>
+          <li>To authenticate your identity securely via Google Sign-In when you choose to access account features.</li>
+          <li>To synchronize your private profile document across sessions when Cloud Firestore is configured.</li>
+          <li>To save your display preferences (theme mode, theme color, optional remembered email) and local profile photo on your device.</li>
+          <li>To provide offline access to Bangladesh Labour Law content, calculators, quiz state, SutonnyMJ conversion, and the on-device legal assistant.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h2>6. Data Storage and Security</h2>
+        <p>
+          When cloud features are enabled, communications with Google Sign-In, Firebase Authentication, and
+          Cloud Firestore use industry-standard encrypted network transport (HTTPS/TLS) managed by Google&rsquo;s infrastructure.
+        </p>
+        <p>
+          In Cloud Firestore, access to user profile records is restricted by server-side security rules so that
+          only the authenticated owner (matching <code>request.auth.uid</code>) can read, create, update, or delete
+          their own document at <code>/users/{userId}</code>. Collection listing and access to all other paths are
+          denied by default.
+        </p>
+        <p>
+          On your device, preferences are stored in Android&rsquo;s app-private Jetpack DataStore, and cropped
+          profile photos are stored in app-private internal storage accessible only to the App. Temporary camera
+          captures in the app cache are cleaned up after one hour when subsequent captures are initiated.
+        </p>
+        <p>
+          No method of electronic storage or transmission over the internet is completely secure. While we apply
+          access controls and minimize data collection, we cannot guarantee absolute security.
+        </p>
+      </div>
+
+      <div class="section-block">
+        <h2>7. Local Storage, In-Memory State, and Cloud Synchronization</h2>
+        <ul>
+          <li><strong>On-Device Persistent Storage (Jetpack DataStore &amp; App Files):</strong> Stores theme mode, accent color, Remember Me flag, remembered email (when opted in), and the local file reference for your profile avatar. Cropped profile images are saved as JPEG files inside app-private storage (<code>files/profile_photos/</code>) and are not uploaded as image files to cloud storage.</li>
+          <li><strong>In-Memory Session Data (Not Persisted):</strong> Legal search queries, legal AI assistant chat history, bookmarks, section notes, compliance audit checklist toggles, HR calculator inputs, Academy quiz selections, and SutonnyMJ converter inputs remain only in app memory during your active session and are cleared when the App closes.</li>
+          <li><strong>Cloud Synchronization (Optional):</strong> When Firebase is configured in the published build and you sign in with Google, your <code>UserProfile</code> fields (<code>fullName</code>, <code>companyName</code>, <code>designation</code>, <code>department</code>, <code>mobileNo</code>, <code>email</code>, remote HTTPS <code>photoUrl</code> if available, <code>createdAt</code>, <code>updatedAt</code>) are stored in your private Cloud Firestore document. Device-local profile photo file paths (<code>file://</code> or <code>content://</code> URIs) are never written to Cloud Firestore and remain exclusively on the device where they were selected.</li>
+          <li><strong>Android Auto Backup &amp; Device Transfer:</strong> Explicit rules (<code>backup_rules.xml</code> and <code>data_extraction_rules.xml</code>) exclude the App&rsquo;s DataStore preferences (including any remembered email), local profile photos (<code>files/profile_photos/</code>), databases, and shared preferences from both cloud backup and device-to-device transfer.</li>
+          <li><strong>Offline Operation:</strong> Core legal reading, statutory calculators, quiz practice, SutonnyMJ conversion, and the on-device legal assistant operate entirely offline. Cloud authentication and profile synchronization apply only in releases where Firebase cloud services are enabled.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h2>8. Third-Party Services and Data Sharing</h2>
+        <p>
+          We do not sell, rent, or trade your personal information to third parties. Data is processed by
+          third-party services only as needed to provide optional features or when you choose to leave the App:
+        </p>
+        <ul>
+          <li><strong>Google Sign-In / Android Credential Manager:</strong> Facilitates optional sign-in using your Google account. Governed by <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google&rsquo;s Privacy Policy</a>.</li>
+          <li><strong>Google Firebase (Firebase Authentication &amp; Cloud Firestore):</strong> Used for optional authentication and private profile storage when Firebase is configured. Governed by <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Firebase Privacy and Security</a>.</li>
+          <li><strong>Coil Image Loading:</strong> Used locally to render your profile avatar and, when signed in with a remote Google photo URL, to fetch that image over HTTPS.</li>
+          <li><strong>External Links &amp; Sharing:</strong> Actions such as Share App, Rate App, More Apps, and Join WhatsApp Group open Android&rsquo;s system share sheet or external websites/apps (such as Google Play Store or WhatsApp). Any interaction on external platforms is governed by those third parties&rsquo; respective privacy policies.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h2>9. Advertising and Analytics</h2>
+        <p>
+          The App does not display third-party advertisements and does not integrate advertising SDKs
+          (such as Google AdMob) or advertising ID tracking.
+        </p>
+        <p>
+          The App does not integrate third-party analytics SDKs (such as Firebase Analytics) or remote
+          crash-reporting services (such as Crashlytics).
+        </p>
+        <p>
+          If advertising, analytics, or generative cloud AI services are introduced in a future release,
+          this Privacy Policy and the Google Play Data Safety declaration will be updated before those
+          features are enabled.
+        </p>
+      </div>
+
+      <div class="section-block">
+        <h2>10. Application Permissions and Their Purposes</h2>
+        <p>
+          Permissions are requested on a least-privilege basis strictly for the features described below.
+          The App does not request location, contacts, microphone, SMS, call logs, background execution,
+          or broad storage/media permissions.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Permission / Mechanism</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>INTERNET (install-time)</td>
+              <td>Used only for optional Google Sign-In, Firebase Authentication, Cloud Firestore profile sync (when configured), and loading remote Google profile photos.</td>
+            </tr>
+            <tr>
+              <td>CAMERA (runtime, optional)</td>
+              <td>Requested only when you choose to take a profile photo inside Settings &rarr; Profile Photo Manager. The app runs normally if you deny camera access.</td>
+            </tr>
+            <tr>
+              <td>Gallery / File Selection</td>
+              <td>Uses Android&rsquo;s zero-permission Photo Picker (<code>PickVisualMedia</code>) and Document Picker (<code>OpenDocument</code>). Broad storage or media library permissions are not requested.</td>
+            </tr>
+            <tr>
+              <td>FileProvider (internal)</td>
+              <td>Non-exported internal content provider limited strictly to temporary camera captures (cache) and cropped profile avatars stored inside app-private directories.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-block">
+        <h2>11. Data Retention and Deletion</h2>
+        <ul>
+          <li><strong>Local Preferences &amp; Photos:</strong> Retained on your device until you change or remove them (for example, tapping Remove Photo in Profile Photo Manager or disabling Remember Me), clear the App&rsquo;s storage in Android Settings, or uninstall the App.</li>
+          <li><strong>In-Memory Data:</strong> Calculator entries, local AI chat messages, search queries, notes, bookmarks, checklist toggles, and quiz selections are discarded automatically when the App process ends.</li>
+          <li><strong>Cloud Profile Data (when Firebase is enabled):</strong> Retained in your private Cloud Firestore document (<code>/users/{userId}</code>) while your account remains active, or until deleted upon request or through an account deletion process.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h2>12. User Privacy Rights</h2>
+        <p>Depending on your jurisdiction, you may have the right to:</p>
+        <ul>
+          <li><strong>Access and Review:</strong> View your saved profile information inside Settings &rarr; Profile settings when signed in.</li>
+          <li><strong>Correction:</strong> Edit or update your profile fields (name, company, designation, department, mobile number, email) at any time.</li>
+          <li><strong>Permission Control:</strong> Grant or revoke CAMERA permission at any time in your device&rsquo;s Android Settings without affecting core legal reading features.</li>
+          <li><strong>Local Data Removal:</strong> Remove your profile photo inside the App, disable Remember Me to clear your saved email, or clear App storage / uninstall the App.</li>
+          <li><strong>Cloud Deletion &amp; Inquiries:</strong> Request deletion of your cloud profile data and Firebase Authentication record using the procedures in Section 13 or by contacting us directly.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h2>13. Account Deletion Procedures</h2>
+        <p>
+          If you signed in with Google in a Firebase-enabled build of the App, you can manage or request
+          deletion of your account data as follows:
+        </p>
+        <ul>
+          <li><strong>In-App Permanent Account Deletion (when signed in with Firebase):</strong> Open Settings, scroll inside your Profile Card, and tap &ldquo;অ্যাকাউন্ট স্থায়ীভাবে মুছে ফেলুন&rdquo; (Permanently Delete Account). After you confirm, the App requires fresh Google re-authentication and then permanently deletes your private Cloud Firestore profile document (<code>/users/{userId}</code>), device-local profile photo and account preference entries, and Firebase Authentication account, followed by clearing Credential Manager session state.</li>
+          <li><strong>Sign Out &amp; Clear Credential State:</strong> Open Settings and tap Sign Out. This signs you out of Firebase Authentication and clears Android Credential Manager session state on the device.</li>
+          <li><strong>Remove Local Profile Photo &amp; Preferences:</strong> Use Settings &rarr; Profile Photo Manager &rarr; Remove Photo, or clear the App&rsquo;s data via Android Settings &rarr; Apps &rarr; BD Labour Law &rarr; Storage &rarr; Clear data.</li>
+          <li><strong>Web / Email Deletion Request (for users without app access):</strong> Email <span class="placeholder">[PRIVACY CONTACT EMAIL]</span> from your registered Google account email address with the subject line &ldquo;Account Deletion Request &mdash; BD Labour Law,&rdquo; or submit a request via <span class="placeholder">[ACCOUNT DELETION REQUEST URL]</span> (once published). Upon verifying account ownership, we will delete your Cloud Firestore profile document (<code>/users/{userId}</code>) and associated Firebase Authentication record within a reasonable timeframe (target: within 30 days, subject to any legal retention obligations).</li>
+          <li><strong>Revoke Google Account Access:</strong> You may also revoke the App&rsquo;s access directly from your Google Account settings under Security &rarr; Third-party apps &amp; services.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h2>14. Children&rsquo;s Privacy</h2>
+        <p>
+          BD Labour Law is designed as a general legal reference and workplace HR compliance resource for
+          professionals, employers, workers, and students of labour law. It is not directed to children under
+          the age of 13.
+        </p>
+        <p>
+          We do not knowingly collect personal information from children under 13. If you believe a child has
+          provided personal information through the App, please contact us at
+          <span class="placeholder">[PRIVACY CONTACT EMAIL]</span> so we can take appropriate steps to delete it.
+        </p>
+      </div>
+
+      <div class="section-block">
+        <h2>15. International Data Transfers</h2>
+        <p>
+          Core legal reference materials, calculators, and the current on-device legal assistant run locally
+          on your device without international data transfers.
+        </p>
+        <p>
+          If optional Google Sign-In, Firebase Authentication, or Cloud Firestore services are enabled in
+          your build, account and profile data may be processed and stored on Google Cloud / Firebase servers
+          located outside your country of residence, including regions where Google operates data centers.
+          Those transfers are governed by Google&rsquo;s and Firebase&rsquo;s data processing terms and security safeguards.
+        </p>
+      </div>
+
+      <div class="section-block">
+        <h2>16. Legal Compliance, Disclosures, and Informational Disclaimer</h2>
+        <p>
+          We may disclose information if required to do so by law, regulation, court order, or lawful government
+          request, or when necessary to protect the rights, safety, or integrity of users, the public, or the App.
+        </p>
+        <p>
+          <strong>Informational Legal Disclaimer:</strong> The statutory texts, amendments, summaries, calculators,
+          and on-device legal assistant outputs provided by BD Labour Law are intended for general informational
+          and educational reference only and do not constitute formal legal advice. Users should verify official
+          government gazettes or consult a qualified legal practitioner for formal proceedings.
+        </p>
+      </div>
+
+      <div class="section-block">
+        <h2>17. Changes to This Privacy Policy</h2>
+        <p>
+          We may update this Privacy Policy from time to time to reflect changes in App features, third-party
+          services, legal obligations, or Google Play policies. When updates are made, we will revise the
+          &ldquo;Last Updated&rdquo; date at the top of this page and update both the publicly hosted webpage
+          and the in-app Privacy Policy page.
+        </p>
+        <p>We encourage you to review this Privacy Policy periodically.</p>
+      </div>
+
+      <div class="section-block">
+        <h2>18. Developer Contact Information</h2>
+        <p>
+          If you have questions, concerns, or requests regarding this Privacy Policy, your personal data,
+          or account deletion, please contact us:
+        </p>
+        <ul>
+          <li><strong>Developer / Organization:</strong> <span class="placeholder">[DEVELOPER / ORGANIZATION NAME]</span></li>
+          <li><strong>Application:</strong> BD Labour Law (<code>com.aistudio.bdlabourlaw.qrvklt</code>)</li>
+          <li><strong>Privacy Contact Email:</strong> <span class="placeholder">[PRIVACY CONTACT EMAIL]</span></li>
+          <li><strong>Mailing Address:</strong> <span class="placeholder">[DEVELOPER ADDRESS / CITY, COUNTRY]</span></li>
+          <li><strong>Public Privacy Policy URL:</strong> <span class="placeholder">[PUBLIC PRIVACY POLICY HTTPS URL]</span></li>
+          <li><strong>Account Deletion Request URL:</strong> <span class="placeholder">[ACCOUNT DELETION REQUEST URL]</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <footer class="footer">
+      <p>
+        BD Labour Law &mdash; Privacy &amp; Data Protection<br />
+        &copy; <span class="placeholder">[DEVELOPER / ORGANIZATION NAME]</span> &bull;
+        Package: <code>com.aistudio.bdlabourlaw.qrvklt</code> &bull;
+        Last Updated: December 21, 2026
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
